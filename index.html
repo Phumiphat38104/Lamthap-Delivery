@@ -127,6 +127,7 @@
     }
     .btn-gps { background: #0f766e; color: #fff; }
     .btn-primary { background: var(--brand); color: #fff; }
+    .btn-sheet { background: #1d4ed8; color: #fff; }
     .btn-secondary { background: #eef2ef; color: var(--ink); }
     .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
     .toast {
@@ -184,16 +185,16 @@
       <div class="field">
         <label for="storeSelect">เลือกร้านค้า / ต้นทาง (มีพิกัดอ้างอิง)</label>
         <select id="storeSelect">
+          <option value="8.8580712,99.8540386" data-name="ร้านหลักไสพลู (8.8580712, 99.8540386)">ร้านหลักไสพลู (8.8580712, 99.8540386)</option>
           <option value="9.0180,99.8450" data-name="ศูนย์กลาง ต.เปลี่ยน อ.สิชล">ศูนย์กลาง ต.เปลี่ยน อ.สิชล (ปรับพิกัดจริงได้)</option>
           <option value="9.0450,99.8250" data-name="ศูนย์กลาง ต.เทพราช อ.สิชล">ศูนย์กลาง ต.เทพราช อ.สิชล (ปรับพิกัดจริงได้)</option>
-          <option value="9.0250,99.8400" data-name="ร้านอาหารแถวไสพลู">ร้านอาหารแถวไสพลู (ปรับพิกัดจริงได้)</option>
           <option value="custom" data-name="กำหนดพิกัดร้านเอง">กำหนดพิกัดร้านเอง (lat,lng)</option>
         </select>
       </div>
 
       <div class="field" id="customStoreWrap" style="display:none;">
         <label for="customStoreCoords">พิกัดร้าน (lat,lng)</label>
-        <input id="customStoreCoords" placeholder="เช่น 9.0180,99.8450" />
+        <input id="customStoreCoords" placeholder="เช่น 8.8580712,99.8540386" />
       </div>
 
       <div class="gps-box">
@@ -241,17 +242,24 @@
 
       <div class="btns">
         <button type="button" class="btn-primary" id="copyBtn">คัดลอกข้อความออเดอร์ (ส่งเข้า LINE)</button>
+        <button type="button" class="btn-sheet" id="saveSheetBtn">บันทึกออเดอร์ลง Google Sheets</button>
         <a class="btn btn-secondary" id="lineLink" href="https://line.me/R/" target="_blank" rel="noopener">เปิด LINE เพื่อส่งออเดอร์</a>
       </div>
       <div class="toast" id="toast"></div>
-      <p class="note">หมายเหตุ: ใช้ระยะทางเส้นตรงคูณ 1.25 เป็นค่าประมาณเบื้องต้นสำหรับ MVP แนะนำให้แก้พิกัดร้านใน <code>storeSelect</code> ให้ตรงกับร้านจริงใน ต.เปลี่ยน และ ต.เทพราช อ.สิชล</p>
+      <p class="note">หมายเหตุ: แก้ค่า <code>LINE_OA_URL</code> และ <code>SHEET_WEBHOOK_URL</code> ในสคริปต์ด้านล่างเมื่อพร้อมใช้งานจริง</p>
     </section>
   </div>
 
   <script>
     const ROAD_FACTOR = 1.25;
+    const LINE_OA_URL = "https://line.me/R/"; // เปลี่ยนเป็นลิงก์ LINE OA เช่น https://lin.ee/xxxxxxx
+    const SHEET_WEBHOOK_URL = ""; // วาง URL Web App ของ Google Apps Script ที่นี่
+
     let customerCoords = null;
     let estimatedRoadKm = null;
+
+    const lineLink = document.getElementById("lineLink");
+    lineLink.href = LINE_OA_URL;
 
     const storeSelect = document.getElementById("storeSelect");
     const customStoreWrap = document.getElementById("customStoreWrap");
@@ -332,6 +340,22 @@
       return { food, fee, total: food + fee, zone };
     }
 
+    function getOrderPayload() {
+      const { food, fee, total, zone } = calc();
+      return {
+        name: document.getElementById("customerName").value.trim() || "-",
+        phone: document.getElementById("phone").value.trim() || "-",
+        store: storeSelect.selectedOptions[0].dataset.name || "-",
+        items: document.getElementById("items").value.trim() || "-",
+        dist: estimatedRoadKm !== null ? `${estimatedRoadKm} กม.` : "ไม่ได้วัด GPS",
+        zone,
+        address: document.getElementById("address").value.trim() || "-",
+        food,
+        fee,
+        total
+      };
+    }
+
     gpsBtn.addEventListener("click", () => {
       if (!navigator.geolocation) {
         gpsStatus.textContent = "เบราว์เซอร์นี้ไม่รองรับ GPS";
@@ -364,22 +388,15 @@
     calc();
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      const { food, fee, total, zone } = calc();
-      const name = document.getElementById("customerName").value.trim() || "-";
-      const phone = document.getElementById("phone").value.trim() || "-";
-      const store = storeSelect.selectedOptions[0].dataset.name || "-";
-      const items = document.getElementById("items").value.trim() || "-";
-      const address = document.getElementById("address").value.trim() || "-";
-      const distText = estimatedRoadKm !== null ? `${estimatedRoadKm} กม.` : "ไม่ได้วัด GPS";
-
+      const p = getOrderPayload();
       const text = [
         "[ออเดอร์ ไสพลู เดลิเวอรี่]",
-        `ลูกค้า: ${name} (${phone})`,
-        `ร้าน/ต้นทาง: ${store}`,
-        `รายการ: ${items}`,
-        `ระยะประเมิน: ${distText} | โซน: ${zone}`,
-        `ที่อยู่/ลิงก์: ${address}`,
-        `ค่าของ: ${food} บ. | ค่าส่ง: ${fee} บ. | รวม: ${total} บ.`
+        `ลูกค้า: ${p.name} (${p.phone})`,
+        `ร้าน/ต้นทาง: ${p.store}`,
+        `รายการ: ${p.items}`,
+        `ระยะประเมิน: ${p.dist} | โซน: ${p.zone}`,
+        `ที่อยู่/ลิงก์: ${p.address}`,
+        `ค่าของ: ${p.food} บ. | ค่าส่ง: ${p.fee} บ. | รวม: ${p.total} บ.`
       ].join("\n");
 
       try {
@@ -387,6 +404,26 @@
         toast.textContent = "คัดลอกข้อความออเดอร์แล้ว นำไปวางใน LINE ได้เลยครับ";
       } catch {
         toast.textContent = "คัดลอกอัตโนมัติไม่ได้ ลองก๊อปจากหน้าจอแทนครับ";
+      }
+    });
+
+    document.getElementById("saveSheetBtn").addEventListener("click", async () => {
+      if (!SHEET_WEBHOOK_URL) {
+        toast.textContent = "ยังไม่ได้ใส่ SHEET_WEBHOOK_URL ในโค้ดครับ";
+        return;
+      }
+      const p = getOrderPayload();
+      toast.textContent = "กำลังบันทึกออเดอร์ลง Google Sheets...";
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(p)
+        });
+        toast.textContent = "ส่งข้อมูลลง Google Sheets แล้วครับ";
+      } catch {
+        toast.textContent = "บันทึกไม่สำเร็จ ลองตรวจสอบ URL Web App อีกครั้งครับ";
       }
     });
   </script>
