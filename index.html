@@ -1,4 +1,434 @@
-<!-- กล่องเลือกเมนู D.I.Y. (10 บาท/ชิ้น) -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ไสพลู เดลิเวอรี่ | รับส่งอาหารและพัสดุ ต.เปลี่ยน - ต.เทพราช อ.สิชล</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --ink: #17211b;
+      --muted: #5c6b62;
+      --brand: #15803d;
+      --brand-dark: #14532d;
+      --line: #e2e8e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark), var(--brand));
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 10px 24px rgba(20, 83, 45, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 26px; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .zones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .zones { grid-template-columns: 1fr; } }
+    .zone-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafcfb;
+    }
+    .zone-box strong { display: block; font-size: 15px; color: var(--brand-dark); }
+    .zone-box span { font-size: 13px; color: var(--muted); }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5cf;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+    .gps-box {
+      background: #f8faf9;
+      border: 1px dashed #9fb3a7;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .gps-status { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .summary {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      border-top: 1px dashed #86efac;
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+    .btns { display: grid; gap: 10px; margin-top: 14px; }
+    button, a.btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn-gps { background: #0f766e; color: #fff; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-sheet { background: #1d4ed8; color: #fff; }
+    .btn-secondary { background: #eef2ef; color: var(--ink); }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .toast {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--brand-dark);
+      font-weight: 600;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">MVP • ต.เปลี่ยน - ต.เทพราช อ.สิชล จ.นครศรีธรรมราช</div>
+      <h1>ไสพลู เดลิเวอรี่</h1>
+      <p>รับส่งอาหารและพัสดุในเขต ต.เปลี่ยน และ ต.เทพราช อ.สิชล • เดือนแรก GP ร้านค้า 0% (ถัดไป 8–10%)</p>
+    </section>
+
+    <section class="card">
+      <h2>โซนค่าส่ง (อ้างอิงเขต ต.เปลี่ยน - ต.เทพราช)</h2>
+      <div class="zones">
+        <div class="zone-box">
+          <strong>โซน A (≤ 3 กม.)</strong>
+          <span>ค่าส่ง 25 บาท (ไรเดอร์ 22 / กองกลาง 3)</span>
+        </div>
+        <div class="zone-box">
+          <strong>โซน B (3–6 กม.)</strong>
+          <span>ค่าส่ง 35 บาท (ไรเดอร์ 30 / กองกลาง 5)</span>
+        </div>
+        <div class="zone-box">
+          <strong>โซน C (6–10 กม.)</strong>
+          <span>ค่าส่ง 45–50 บาท (ไรเดอร์ 40–45 / กองกลาง 5)</span>
+        </div>
+        <div class="zone-box">
+          <strong>โซน D (&gt; 10 กม.)</strong>
+          <span>เริ่ม 55 บาท (+5 บาท/กม.)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>คำนวณและสรุปออเดอร์</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="customerName">ชื่อลูกค้า</label>
+          <input id="customerName" placeholder="เช่น คุณสมชาย" />
+        </div>
+        <div class="field">
+          <label for="phone">เบอร์โทรติดต่อ</label>
+          <input id="phone" type="tel" placeholder="08x-xxx-xxxx" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="storeSelect">เลือกร้านค้า / ต้นทาง (มีพิกัดอ้างอิง)</label>
+        <select id="storeSelect">
+          <option value="8.8580712,99.8540386" data-name="ร้านหลักไสพลู (8.8580712, 99.8540386)">ร้านหลักไสพลู (8.8580712, 99.8540386)</option>
+          <option value="9.0180,99.8450" data-name="ศูนย์กลาง ต.เปลี่ยน อ.สิชล">ศูนย์กลาง ต.เปลี่ยน อ.สิชล (ปรับพิกัดจริงได้)</option>
+          <option value="9.0450,99.8250" data-name="ศูนย์กลาง ต.เทพราช อ.สิชล">ศูนย์กลาง ต.เทพราช อ.สิชล (ปรับพิกัดจริงได้)</option>
+          <option value="custom" data-name="กำหนดพิกัดร้านเอง">กำหนดพิกัดร้านเอง (lat,lng)</option>
+        </select>
+      </div>
+
+      <div class="field" id="customStoreWrap" style="display:none;">
+        <label for="customStoreCoords">พิกัดร้าน (lat,lng)</label>
+        <input id="customStoreCoords" placeholder="เช่น 8.8580712,99.8540386" />
+      </div>
+
+      <div class="gps-box">
+        <button type="button" class="btn-gps" id="gpsBtn">ดึงตำแหน่งลูกค้า (GPS) และคำนวณระยะทาง</button>
+        <div class="gps-status" id="gpsStatus">ยังไม่ได้ดึงพิกัดลูกค้า (กดปุ่มเพื่อคำนวณระยะทางประเมินอัตโนมัติ)</div>
+      </div>
+
+      <div class="field">
+        <label for="items">รายการอาหาร / พัสดุ</label>
+        <textarea id="items" placeholder="ระบุเมนู จำนวน หรือรายละเอียดพัสดุ"></textarea>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="foodPrice">ค่าอาหาร/สินค้า (บาท)</label>
+          <input id="foodPrice" type="number" min="0" value="0" />
+        </div>
+        <div class="field">
+          <label for="zone">โซนจัดส่ง</label>
+          <select id="zone">
+            <option value="A" data-fee="25">โซน A (≤ 3 กม.) — 25 บ.</option>
+            <option value="B" data-fee="35">โซน B (3–6 กม.) — 35 บ.</option>
+            <option value="C" data-fee="45">โซน C (6–10 กม.) — 45 บ.</option>
+            <option value="D" data-fee="55">โซน D (&gt; 10 กม.) — เริ่ม 55 บ.</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="extraKmWrap" style="display:none;">
+        <label for="extraKm">ระยะทางที่เกิน 10 กม. (กม.)</label>
+        <input id="extraKm" type="number" min="0" value="0" />
+      </div>
+
+      <div class="field">
+        <label for="address">จุดส่ง / ลิงก์ Google Maps</label>
+        <input id="address" placeholder="เช่น ต.เปลี่ยน หรือ ต.เทพราช อ.สิชล / วางลิงก์แผนที่" />
+      </div>
+
+      <div class="summary">
+        <div class="summary-line"><span>ระยะทางประเมิน (×1.25)</span><strong id="outDist">-</strong></div>
+        <div class="summary-line"><span>ค่าอาหาร/สินค้า</span><strong id="outFood">0 บาท</strong></div>
+        <div class="summary-line"><span>ค่าจัดส่ง</span><strong id="outFee">25 บาท</strong></div>
+        <div class="summary-total"><span>ยอดรวมชำระ</span><span id="outTotal">25 บาท</span></div>
+      </div>
+
+      <div class="btns">
+        <button type="button" class="btn-primary" id="copyBtn">คัดลอกข้อความออเดอร์ (ส่งเข้า LINE)</button>
+        <button type="button" class="btn-sheet" id="saveSheetBtn">บันทึกออเดอร์ลง Google Sheets</button>
+        <a class="btn btn-secondary" id="lineLink" href="https://line.me/R/" target="_blank" rel="noopener">เปิด LINE เพื่อส่งออเดอร์</a>
+      </div>
+      <div class="toast" id="toast"></div>
+      <p class="note">หมายเหตุ: แก้ค่า <code>LINE_OA_URL</code> และ <code>SHEET_WEBHOOK_URL</code> ในสคริปต์ด้านล่างเมื่อพร้อมใช้งานจริง</p>
+    </section>
+  </div>
+
+  <script>
+    const ROAD_FACTOR = 1.25;
+    const LINE_OA_URL = "https://line.me/R/"; // เปลี่ยนเป็นลิงก์ LINE OA เช่น https://lin.ee/xxxxxxx
+    const SHEET_WEBHOOK_URL = ""; // วาง URL Web App ของ Google Apps Script ที่นี่
+
+    let customerCoords = null;
+    let estimatedRoadKm = null;
+
+    const lineLink = document.getElementById("lineLink");
+    lineLink.href = LINE_OA_URL;
+
+    const storeSelect = document.getElementById("storeSelect");
+    const customStoreWrap = document.getElementById("customStoreWrap");
+    const customStoreCoords = document.getElementById("customStoreCoords");
+    const gpsBtn = document.getElementById("gpsBtn");
+    const gpsStatus = document.getElementById("gpsStatus");
+    const outDist = document.getElementById("outDist");
+    const foodEl = document.getElementById("foodPrice");
+    const zoneEl = document.getElementById("zone");
+    const extraWrap = document.getElementById("extraKmWrap");
+    const extraKmEl = document.getElementById("extraKm");
+    const outFood = document.getElementById("outFood");
+    const outFee = document.getElementById("outFee");
+    const outTotal = document.getElementById("outTotal");
+    const toast = document.getElementById("toast");
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getStoreCoords() {
+      if (storeSelect.value === "custom") {
+        const parts = customStoreCoords.value.split(",").map(s => Number(s.trim()));
+        if (parts.length === 2 && !Number.isNaN(parts[0]) && !Number.isNaN(parts[1])) {
+          return { lat: parts[0], lng: parts[1] };
+        }
+        return null;
+      }
+      const [lat, lng] = storeSelect.value.split(",").map(Number);
+      return { lat, lng };
+    }
+
+    function applyDistanceZone() {
+      const store = getStoreCoords();
+      if (!customerCoords || !store) return;
+
+      const straightKm = haversineKm(store.lat, store.lng, customerCoords.lat, customerCoords.lng);
+      estimatedRoadKm = Number((straightKm * ROAD_FACTOR).toFixed(1));
+      outDist.textContent = `${estimatedRoadKm} กม.`;
+
+      if (estimatedRoadKm <= 3) {
+        zoneEl.value = "A";
+        extraKmEl.value = 0;
+      } else if (estimatedRoadKm <= 6) {
+        zoneEl.value = "B";
+        extraKmEl.value = 0;
+      } else if (estimatedRoadKm <= 10) {
+        zoneEl.value = "C";
+        extraKmEl.value = 0;
+      } else {
+        zoneEl.value = "D";
+        extraKmEl.value = Math.max(0, Math.ceil(estimatedRoadKm - 10));
+      }
+      calc();
+    }
+
+    function calc() {
+      const food = Math.max(0, Number(foodEl.value) || 0);
+      const zone = zoneEl.value;
+      extraWrap.style.display = zone === "D" ? "block" : "none";
+
+      let fee = Number(zoneEl.selectedOptions[0].dataset.fee) || 25;
+      if (zone === "D") {
+        const extra = Math.max(0, Number(extraKmEl.value) || 0);
+        fee += extra * 5;
+      }
+
+      outFood.textContent = food.toLocaleString("th-TH") + " บาท";
+      outFee.textContent = fee.toLocaleString("th-TH") + " บาท";
+      outTotal.textContent = (food + fee).toLocaleString("th-TH") + " บาท";
+      return { food, fee, total: food + fee, zone };
+    }
+
+    function getOrderPayload() {
+      const { food, fee, total, zone } = calc();
+      return {
+        name: document.getElementById("customerName").value.trim() || "-",
+        phone: document.getElementById("phone").value.trim() || "-",
+        store: storeSelect.selectedOptions[0].dataset.name || "-",
+        items: document.getElementById("items").value.trim() || "-",
+        dist: estimatedRoadKm !== null ? `${estimatedRoadKm} กม.` : "ไม่ได้วัด GPS",
+        zone,
+        address: document.getElementById("address").value.trim() || "-",
+        food,
+        fee,
+        total
+      };
+    }
+
+    gpsBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        gpsStatus.textContent = "เบราว์เซอร์นี้ไม่รองรับ GPS";
+        return;
+      }
+      gpsStatus.textContent = "กำลังดึงตำแหน่ง...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          customerCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          gpsStatus.textContent = `พิกัดลูกค้า: ${customerCoords.lat.toFixed(5)}, ${customerCoords.lng.toFixed(5)}`;
+          const addrEl = document.getElementById("address");
+          if (!addrEl.value.trim()) {
+            addrEl.value = `https://maps.google.com/?q=${customerCoords.lat},${customerCoords.lng}`;
+          }
+          applyDistanceZone();
+        },
+        err => {
+          gpsStatus.textContent = `ดึงพิกัดไม่ได้ (${err.message}) — เลือกโซนเองได้เลยครับ`;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    storeSelect.addEventListener("change", () => {
+      customStoreWrap.style.display = storeSelect.value === "custom" ? "block" : "none";
+      applyDistanceZone();
+    });
+    customStoreCoords.addEventListener("input", applyDistanceZone);
+    [foodEl, zoneEl, extraKmEl].forEach(el => el.addEventListener("input", calc));
+    calc();
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const p = getOrderPayload();
+      const text = [
+        "[ออเดอร์ ไสพลู เดลิเวอรี่]",
+        `ลูกค้า: ${p.name} (${p.phone})`,
+        `ร้าน/ต้นทาง: ${p.store}`,
+        `รายการ: ${p.items}`,
+        `ระยะประเมิน: ${p.dist} | โซน: ${p.zone}`,
+        `ที่อยู่/ลิงก์: ${p.address}`,
+        `ค่าของ: ${p.food} บ. | ค่าส่ง: ${p.fee} บ. | รวม: ${p.total} บ.`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.textContent = "คัดลอกข้อความออเดอร์แล้ว นำไปวางใน LINE ได้เลยครับ";
+      } catch {
+        toast.textContent = "คัดลอกอัตโนมัติไม่ได้ ลองก๊อปจากหน้าจอแทนครับ";
+      }
+    });
+
+    document.getElementById("saveSheetBtn").addEventListener("click", async () => {
+      if (!SHEET_WEBHOOK_URL) {
+        toast.textContent = "ยังไม่ได้ใส่ SHEET_WEBHOOK_URL ในโค้ดครับ";
+        return;
+      }
+      const p = getOrderPayload();
+      toast.textContent = "กำลังบันทึกออเดอร์ลง Google Sheets...";
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(p)
+        });
+        toast.textContent = "ส่งข้อมูลลง Google Sheets แล้วครับ";
+      } catch {
+        toast.textContent = "บันทึกไม่สำเร็จ ลองตรวจสอบ URL Web App อีกครั้งครับ";
+      }
+    });
+  </script>
+</body>
+</html>!-- กล่องเลือกเมนู D.I.Y. (10 บาท/ชิ้น) -->
 <div id="diy10Box" style="border:1px solid #d9e2ec;border-radius:12px;padding:14px;margin:12px 0;background:#f8fafc;font-family:sans-serif;">
   <div style="font-weight:700;font-size:15px;margin-bottom:8px;">
     ตัวช่วยเลือกเมนู D.I.Y. (ชิ้นละ 10 บาท)
