@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ไสพลูเดลิเวอรี่ | รับส่งอาหารและพัสดุ ต.เปลี่ยน เทพราช</title>
+  <title>ไสพลู เดลิเวอรี่ | รับส่งอาหารและพัสดุ ต.เปลี่ยน - ต.เทพราช อ.สิชล</title>
   <style>
     :root {
       --bg: #f6f7f5;
@@ -141,13 +141,13 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="badge">MVP • อ.ลำทับ จ.กระบี่</div>
-      <h1>ลำทับเดลิเวอรี่</h1>
-      <p>รับส่งอาหารและพัสดุในพื้นที่ ศูนย์กลางตลาดลำทับ • เดือนแรก GP ร้านค้า 0% (ถัดไป 8–10%)</p>
+      <div class="badge">MVP • ต.เปลี่ยน - ต.เทพราช อ.สิชล จ.นครศรีธรรมราช</div>
+      <h1>ไสพลู เดลิเวอรี่</h1>
+      <p>รับส่งอาหารและพัสดุในเขต ต.เปลี่ยน และ ต.เทพราช อ.สิชล • เดือนแรก GP ร้านค้า 0% (ถัดไป 8–10%)</p>
     </section>
 
     <section class="card">
-      <h2>โซนค่าส่ง (อ้างอิงตลาดลำทับ)</h2>
+      <h2>โซนค่าส่ง (อ้างอิงเขต ต.เปลี่ยน - ต.เทพราช)</h2>
       <div class="zones">
         <div class="zone-box">
           <strong>โซน A (≤ 3 กม.)</strong>
@@ -184,16 +184,16 @@
       <div class="field">
         <label for="storeSelect">เลือกร้านค้า / ต้นทาง (มีพิกัดอ้างอิง)</label>
         <select id="storeSelect">
-          <option value="8.0815,99.3735" data-name="ตลาดลำทับ / ศูนย์กลาง">ตลาดลำทับ / ศูนย์กลาง</option>
-          <option value="8.0822,99.3748" data-name="ร้านอาหารหน้าตลาดลำทับ">ร้านอาหารหน้าตลาดลำทับ</option>
-          <option value="8.0950,99.3900" data-name="โซนย่านอุดม (ตัวอย่าง)">โซนย่านอุดม (ปรับพิกัดจริงได้)</option>
+          <option value="9.0180,99.8450" data-name="ศูนย์กลาง ต.เปลี่ยน อ.สิชล">ศูนย์กลาง ต.เปลี่ยน อ.สิชล (ปรับพิกัดจริงได้)</option>
+          <option value="9.0450,99.8250" data-name="ศูนย์กลาง ต.เทพราช อ.สิชล">ศูนย์กลาง ต.เทพราช อ.สิชล (ปรับพิกัดจริงได้)</option>
+          <option value="9.0250,99.8400" data-name="ร้านอาหารแถวไสพลู">ร้านอาหารแถวไสพลู (ปรับพิกัดจริงได้)</option>
           <option value="custom" data-name="กำหนดพิกัดร้านเอง">กำหนดพิกัดร้านเอง (lat,lng)</option>
         </select>
       </div>
 
       <div class="field" id="customStoreWrap" style="display:none;">
         <label for="customStoreCoords">พิกัดร้าน (lat,lng)</label>
-        <input id="customStoreCoords" placeholder="เช่น 8.0815,99.3735" />
+        <input id="customStoreCoords" placeholder="เช่น 9.0180,99.8450" />
       </div>
 
       <div class="gps-box">
@@ -229,7 +229,7 @@
 
       <div class="field">
         <label for="address">จุดส่ง / ลิงก์ Google Maps</label>
-        <input id="address" placeholder="เช่น บ้านย่านอุดม ม.7 หรือวางลิงก์แผนที่" />
+        <input id="address" placeholder="เช่น ต.เปลี่ยน หรือ ต.เทพราช อ.สิชล / วางลิงก์แผนที่" />
       </div>
 
       <div class="summary">
@@ -244,7 +244,7 @@
         <a class="btn btn-secondary" id="lineLink" href="https://line.me/R/" target="_blank" rel="noopener">เปิด LINE เพื่อส่งออเดอร์</a>
       </div>
       <div class="toast" id="toast"></div>
-      <p class="note">หมายเหตุ: ใช้ระยะทางเส้นตรงคูณ 1.25 เป็นค่าประมาณเบื้องต้นสำหรับ MVP แนะนำให้แก้พิกัดร้านใน <code>storeSelect</code> ให้ตรงกับร้านจริงใน อ.ลำทับ</p>
+      <p class="note">หมายเหตุ: ใช้ระยะทางเส้นตรงคูณ 1.25 เป็นค่าประมาณเบื้องต้นสำหรับ MVP แนะนำให้แก้พิกัดร้านใน <code>storeSelect</code> ให้ตรงกับร้านจริงใน ต.เปลี่ยน และ ต.เทพราช อ.สิชล</p>
     </section>
   </div>
 
@@ -373,7 +373,7 @@
       const distText = estimatedRoadKm !== null ? `${estimatedRoadKm} กม.` : "ไม่ได้วัด GPS";
 
       const text = [
-        "[ออเดอร์ ลำทับเดลิเวอรี่]",
+        "[ออเดอร์ ไสพลู เดลิเวอรี่]",
         `ลูกค้า: ${name} (${phone})`,
         `ร้าน/ต้นทาง: ${store}`,
         `รายการ: ${items}`,
